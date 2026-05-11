@@ -156,16 +156,31 @@ struct fp_instr {
 void
 grate_fp_pack_alu(uint32_t *dst, const struct fp_alu_instr *instr);
 
+void
+grate_fp_unpack_alu(struct fp_alu_instr *instr, const uint32_t *src);
+
 uint32_t
 grate_fp_pack_dw(const struct fp_dw_instr *instr);
 
 void
+grate_fp_unpack_dw(struct fp_dw_instr *instr, uint32_t word);
+
+void
 grate_fp_pack_mfu(uint32_t *dst, const struct fp_mfu_instr *instr);
+
+void
+grate_fp_unpack_mfu(struct fp_mfu_instr *instr, const uint32_t *src);
 
 uint32_t
 grate_fp_pack_sched(const struct fp_sched *sched);
 
+void
+grate_fp_unpack_sched(struct fp_sched *sched, uint32_t word);
+
 uint32_t
 grate_fp_pack_alu_sched_t114(const struct fp_sched *sched);
+
+void
+grate_fp_unpack_alu_sched_t114(struct fp_sched *sched, uint32_t word);
 
 #endif
