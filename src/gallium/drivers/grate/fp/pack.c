@@ -1,7 +1,7 @@
 #include "fpir.h"
 
 void
-grate_fp_pack_alu(uint32_t *dst, struct fp_alu_instr *instr)
+grate_fp_pack_alu(uint32_t *dst, const struct fp_alu_instr *instr)
 {
    union {
       struct __attribute__((packed)) {
@@ -90,7 +90,7 @@ grate_fp_pack_alu(uint32_t *dst, struct fp_alu_instr *instr)
 }
 
 uint32_t
-grate_fp_pack_dw(struct fp_dw_instr *instr)
+grate_fp_pack_dw(const struct fp_dw_instr *instr)
 {
    union {
       struct __attribute__((packed)) {
@@ -117,7 +117,7 @@ grate_fp_pack_dw(struct fp_dw_instr *instr)
 }
 
 void
-grate_fp_pack_mfu(uint32_t *dst, struct fp_mfu_instr *instr)
+grate_fp_pack_mfu(uint32_t *dst, const struct fp_mfu_instr *instr)
 {
    union {
       struct __attribute__((packed)) {
@@ -187,7 +187,7 @@ grate_fp_pack_mfu(uint32_t *dst, struct fp_mfu_instr *instr)
 }
 
 uint32_t
-grate_fp_pack_sched(struct fp_sched *sched)
+grate_fp_pack_sched(const struct fp_sched *sched)
 {
    assert(sched->num_instructions >= 0 && sched->num_instructions < 4);
    assert(sched->address >= 0 && sched->address < 64);
@@ -205,7 +205,7 @@ grate_fp_pack_sched(struct fp_sched *sched)
 }
 
 uint32_t
-grate_fp_pack_alu_sched_t114(struct fp_sched *sched)
+grate_fp_pack_alu_sched_t114(const struct fp_sched *sched)
 {
    assert(sched->num_instructions >= 0 && sched->num_instructions < 4);
    assert(sched->address >= 0 && sched->address < 64);
