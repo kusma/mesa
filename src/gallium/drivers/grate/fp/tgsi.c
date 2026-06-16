@@ -3,6 +3,7 @@
 #include "fpir.h"
 
 #include "tgsi/tgsi_parse.h"
+#include "tgsi/tgsi_info.h"
 
 #include "util/u_memory.h"
 
@@ -159,7 +160,7 @@ emit_tgsi_instr(struct grate_fp_shader *fp, const struct tgsi_full_instruction *
       break;
 
    default:
-      fprintf(stderr, "GRATE FRAG TGSI UNIMPLEMENTED: 0x%02x\n", inst->Instruction.Opcode);
+      fprintf(stderr, "GRATE FRAG TGSI UNIMPLEMENTED: %s\n", tgsi_get_opcode_name(inst->Instruction.Opcode));
       assert(0);
    }
 }
